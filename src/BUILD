@@ -4,6 +4,7 @@ load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
 cc_library(
     name = "cruise_step",
+    srcs = ["cruise_step.cpp"],
     hdrs = ["cruise_step.h"],
 )
 
