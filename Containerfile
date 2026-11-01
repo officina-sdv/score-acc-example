@@ -27,9 +27,14 @@ RUN curl -fsSL -o /usr/local/bin/bazelisk \
 RUN useradd --create-home --uid 10001 builder
 USER builder
 WORKDIR /home/builder/src
-COPY --chown=builder:builder . .
 
-ENV BAZELISK_VERIFY_SHA256=${BAZEL_SHA256}
+# Fetch Bazel from its GitHub releases in a layer of its own; bazelisk checks the checksum.
+ENV BAZELISK_BASE_URL=https://github.com/bazelbuild/bazel/releases/download \
+    BAZELISK_VERIFY_SHA256=${BAZEL_SHA256}
+COPY --chown=builder:builder .bazelversion .
+RUN USE_BAZEL_VERSION="$(cat .bazelversion)" bazelisk version
+
+COPY --chown=builder:builder . .
 RUN bazelisk build --lockfile_mode=error //src:score_acc_example \
  && mkdir -p /home/builder/out/bin /home/builder/out/etc \
  && cp bazel-bin/src/score_acc_example /home/builder/out/bin/ \
