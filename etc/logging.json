@@ -1,0 +1,7 @@
+{
+  "appId": "SACC",
+  "appDesc": "S-CORE cruise control example",
+  "logLevel": "kInfo",
+  "logLevelThresholdConsole": "kInfo",
+  "logMode": "kConsole"
+}
