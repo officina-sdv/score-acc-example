@@ -66,8 +66,10 @@ working directory or to the parent of the binary's directory.
 ## Build and run the container image
 
 The `Containerfile` at the repository root builds the binary with Bazel in a builder stage and
-copies only the binary and its logging configuration into a slim Debian image that runs as a
-non-root user. Both base images are pinned by digest.
+copies only the binary and its logging configuration into a distroless Debian 13 image (glibc
+only, no shell or package manager) that runs as the non-root user 65532. Both base images are
+pinned by digest, and the builder installs its packages from the Debian snapshot archive at a
+fixed date, so the build is reproducible.
 
 ```sh
 podman build -t score-acc-example:0.1.0 .

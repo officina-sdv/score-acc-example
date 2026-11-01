@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 The Officina SDV Authors
 #
-# Builds score-acc-example with Bazel and packages it in a slim Debian image.
+# Builds score-acc-example with Bazel and packages it in a minimal distroless image.
 #   podman build -t score-acc-example:0.1.0 .
 #   docker build -f Containerfile -t score-acc-example:0.1.0 .
-# Base images are pinned by digest (Debian 12 "bookworm", 2026-10-05 snapshot).
+# Both base images are pinned by digest. The builder's packages come from the Debian
+# snapshot archive at the date of its base image, so the build is reproducible.
 
 # ---- Builder: Bazel (through bazelisk) and the S-CORE GCC 12.2.0 toolchain ----
 FROM docker.io/library/debian:bookworm-20261005@sha256:2c037a04925515fdd6ea85ea14a682d0e79931f5e9f5d07b6dbfc6ba12f9e858 AS builder
@@ -14,7 +15,23 @@ ARG BAZELISK_SHA256=5a408715e932c0250d28bd84555f12edbf70117de42f9181691c736eacc4
 # SHA-256 of bazel-8.6.0-linux-x86_64 (the version in .bazelversion); bazelisk checks it.
 ARG BAZEL_SHA256=9860da9c9386bbc023feed8f43af3105d338727d77b644fa6aeca45a4a11957c
 
-RUN apt-get update \
+# Date of the builder base image; apt installs from the Debian snapshot archive at that time.
+ARG DEBIAN_SNAPSHOT=20261005T000000Z
+
+RUN printf '%s\n' \
+      'Types: deb' \
+      "URIs: http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}" \
+      'Suites: bookworm bookworm-updates' \
+      'Components: main' \
+      'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+      '' \
+      'Types: deb' \
+      "URIs: http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT}" \
+      'Suites: bookworm-security' \
+      'Components: main' \
+      'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+      > /etc/apt/sources.list.d/debian.sources \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
  && apt-get install -y --no-install-recommends ca-certificates curl git python3 \
  && rm -rf /var/lib/apt/lists/*
 
@@ -42,7 +59,9 @@ RUN bazelisk build --lockfile_mode=error //src:score_acc_example \
  && bazelisk shutdown
 
 # ---- Runtime: only the binary and its logging configuration ----
-FROM docker.io/library/debian:bookworm-20261005-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
+# Distroless base without a shell or package manager: glibc only (the binary links
+# libstdc++ statically). The "nonroot" variant runs as uid/gid 65532.
+FROM gcr.io/distroless/base-nossl-debian13:nonroot@sha256:e6b0f82595aa1edde72c8054de7a9dca30f0f8f54820c37a167c0ddfc21c5c67
 
 LABEL org.opencontainers.image.title="score-acc-example" \
       org.opencontainers.image.description="Minimal Eclipse S-CORE cruise control example" \
@@ -50,12 +69,10 @@ LABEL org.opencontainers.image.title="score-acc-example" \
       org.opencontainers.image.source="https://github.com/officina-sdv/score-acc-example" \
       org.opencontainers.image.licenses="Apache-2.0"
 
-RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
-
-COPY --from=builder --chown=root:root /home/builder/out/ /opt/score-acc-example/
+COPY --from=builder --chown=0:0 /home/builder/out/ /opt/score-acc-example/
 
 # mw::log reads etc/logging.json from the working directory.
 WORKDIR /opt/score-acc-example
-USER 10001:10001
+USER 65532:65532
 STOPSIGNAL SIGTERM
 ENTRYPOINT ["/opt/score-acc-example/bin/score_acc_example"]
