@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- SPDX-FileCopyrightText: 2026 The Officina SDV Authors -->
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title>From source to a running image: source, Bazel build and test, and container image in this repository, then push, sign, check and run by digest in the Officina SDV first-image walk-through</title>
+  <defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6db3"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f5e0f"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59626b"/></marker></defs>
+  <rect width="860" height="320" fill="#ffffff"/>
+  <text x="16" y="32" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">In this repository</text>
+  <rect x="16" y="46" width="250" height="90" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="141.0" y="79" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Source</text>
+  <text x="141.0" y="98" font-size="13" fill="#59626b" text-anchor="middle">src/, etc/: C++ and</text>
+  <text x="141.0" y="116" font-size="13" fill="#59626b" text-anchor="middle">S-CORE mw::log</text>
+  <rect x="305" y="46" width="250" height="90" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="430.0" y="79" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Bazel build and test</text>
+  <text x="430.0" y="98" font-size="13" fill="#59626b" text-anchor="middle">bazelisk test //...</text>
+  <text x="430.0" y="116" font-size="13" fill="#59626b" text-anchor="middle">pinned by MODULE.bazel.lock</text>
+  <rect x="594" y="46" width="250" height="90" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="719.0" y="79" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Container image</text>
+  <text x="719.0" y="98" font-size="13" fill="#59626b" text-anchor="middle">Containerfile: distroless,</text>
+  <text x="719.0" y="116" font-size="13" fill="#59626b" text-anchor="middle">base images pinned by digest</text>
+  <path d="M268 91 L303 91" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M557 91 L592 91" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M719 138 L719 168 L108 168 L108 208" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="130" y="192" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">In the Officina SDV walk-through "Example: your first image on the lab"</text>
+  <rect x="16" y="210" width="185" height="90" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="108.5" y="252" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Push</text>
+  <text x="108.5" y="271" font-size="13" fill="#59626b" text-anchor="middle">to the lab's registry</text>
+  <rect x="231" y="210" width="185" height="90" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="323.5" y="243" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Sign</text>
+  <text x="323.5" y="262" font-size="13" fill="#59626b" text-anchor="middle">with the team's</text>
+  <text x="323.5" y="280" font-size="13" fill="#59626b" text-anchor="middle">cosign key</text>
+  <rect x="446" y="210" width="185" height="90" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="538.5" y="243" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Check</text>
+  <text x="538.5" y="262" font-size="13" fill="#59626b" text-anchor="middle">signature and</text>
+  <text x="538.5" y="280" font-size="13" fill="#59626b" text-anchor="middle">scan result</text>
+  <rect x="661" y="210" width="185" height="90" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="753.5" y="252" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Run by digest</text>
+  <text x="753.5" y="271" font-size="13" fill="#59626b" text-anchor="middle">from the registry</text>
+  <path d="M203 255 L229 255" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M418 255 L444 255" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M633 255 L659 255" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+</svg>
