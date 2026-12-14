@@ -61,7 +61,7 @@ RUN bazelisk build --lockfile_mode=error //src:score_acc_example \
 # ---- Runtime: only the binary and its logging configuration ----
 # Distroless base without a shell or package manager: glibc only (the binary links
 # libstdc++ statically). The "nonroot" variant runs as uid/gid 65532.
-FROM gcr.io/distroless/base-nossl-debian13:nonroot@sha256:e6b0f82595aa1edde72c8054de7a9dca30f0f8f54820c37a167c0ddfc21c5c67
+FROM gcr.io/distroless/base-nossl-debian13:nonroot@sha256:a6d287ece9070d33e24682f426e24c95f3ee30ca5a5ffc0826d6be87aba0441b
 
 LABEL org.opencontainers.image.title="score-acc-example" \
       org.opencontainers.image.description="Minimal Eclipse S-CORE cruise control example" \
